@@ -6,6 +6,9 @@ on:
 jobs:
   transfer:
     runs-on: ubuntu-22.04
+    # 创建 Release 并上传资产需要 contents: write
+    permissions:
+      contents: write
 
     steps:
       - name: Checkout Repo
