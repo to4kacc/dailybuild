@@ -39,7 +39,10 @@ jobs:
           set -e
 
           cd "$(dirname "$0")" || exit 1
-
+          if command -v opkg >/dev/null 2>&1; then
+            echo "错误: 当前系统使用的是 opkg 包管理器（OpenWrt），本安装脚本仅支持 apk 包管理器。"
+            exit 1
+          fi
           apk update
           apk add kmod-nft-tproxy
           apk add kmod-nft-socket
